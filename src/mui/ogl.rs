@@ -79,6 +79,7 @@ pub(crate) struct GLExHandle {
 
 impl GLExHandle {
 	pub(crate) fn new<F: FnMut(&str) -> *const c_void>(f: F) -> Self {
+		#[cfg(windows)]
 		let wgl = glutin_wgl_sys::wgl_extra::Wgl::load_with(f);
 		#[cfg(windows)]
 		let extensions = unsafe {
@@ -94,7 +95,7 @@ impl GLExHandle {
 		};
 		#[cfg(not(windows))]
 		let extensions = HashSet::new();
-		Self { wgl, extensions }
+		Self { #[cfg(windows)] wgl, extensions }
 	}
 }
 
